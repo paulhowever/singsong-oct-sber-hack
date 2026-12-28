@@ -23,10 +23,10 @@
 | `godot/` | Godot 4 проект, web export | Макс |
 | `web/` | `voice.js`: минус, микрофон, живой питч (pitchy), запись дубля; мок | Паша |
 | `backend/` | FastAPI: оценка дублей, лидерборд, дуэли | Паша |
-| `pipeline/` | `refpipe`: UltraStar TXT ↔ reference.json; импорт треков — после хакатона (ADR-022) | Паша |
+| `pipeline/` | `refpipe`: UltraStar TXT ↔ reference.json; импорт треков — после хакатона | Паша |
 | `contracts/` | `scoring.json`, фикстуры | Паша + Макс |
 | `songs/` | эталоны, минусы, лицензии — [как сделать песню](songs/README.md) | Сеня |
-| `docs/` | Obsidian-волт: архитектура, контракты, решения, план | все |
+| `docs/` | архитектура, контракты, решения | все |
 
 ## Запустить игру (без Godot)
 
