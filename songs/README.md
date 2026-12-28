@@ -1,11 +1,6 @@
 # songs — как сделать песню для игры
 
-Сеня, это твоя задача. Сейчас в игре есть только `demo` — синтетическая гамма «до-ре-ми» на 12 секунд для разработки (в ней `minus.wav` и `guide.wav`, нет `meta.yaml` и `check.json`; это не образец раскладки). Для защиты нужна хотя бы одна настоящая песня:
-
-- **Калинка** — обязательно, к вечеру 16.10;
-- **Коробейники** — если успеешь.
-
-Работаешь в ветке `senya/songs`. Когда песня готова — `git push` и напиши Паше «готово», он проверит и смёрджит.
+Как добавить в игру новую песню: от исходников до проверки эталона. Сейчас в репозитории есть `demo` — синтетическая гамма «до-ре-ми» на 12 секунд для разработки (в ней `minus.wav` и `guide.wav`, нет `meta.yaml` и `check.json`; это не образец раскладки). Настоящие песни собираются по этой инструкции (в примерах — «Калинка»).
 
 ---
 
@@ -62,8 +57,6 @@
 
 ### 2. Окружение (один раз)
 ```
-cd ~/huap_hack_oct2026
-git fetch && git switch senya/songs && git pull
 make setup
 brew install ffmpeg
 ```
@@ -71,12 +64,12 @@ brew install ffmpeg
 ### 3. Собрать песню
 Все команды — из папки `pipeline`:
 ```
-cd ~/huap_hack_oct2026/pipeline
+cd pipeline
 ```
 
 **3.1. Ноты + текст → song.txt**
 ```
-uv run refpipe from-midi ../songs-src/kalinka/melody.mid ../songs-src/kalinka/lyrics.txt -o ../songs-src/kalinka/song.txt --title "Калинка" --artist "нар. (И. Ларионов), аранж. huap team"
+uv run refpipe from-midi ../songs-src/kalinka/melody.mid ../songs-src/kalinka/lyrics.txt -o ../songs-src/kalinka/song.txt --title "Калинка" --artist "нар. (И. Ларионов), аранж. автора"
 ```
 - `lyrics have N syllables, melody has M notes` — число слогов и нот не совпало: поправь `lyrics.txt` (разбей / склей слоги, добавь `~`). В сообщении есть номер канала и сколько нот на каждом канале — если взялась не та дорожка, добавь `--channel N`.
 - `rounds onto the same beat` — две ноты слишком близко: добавь `--bpm` вдвое больше темпа песни.
@@ -91,7 +84,7 @@ mkdir -p ../songs/kalinka && cp examples/meta.example.yaml ../songs/kalinka/meta
 ```
 В `../songs/kalinka/meta.yaml`:
 - `voice` — `female` или `male`: кто будет петь (от этого зависит октава нот);
-- `license.recording.title` — например «Калинка, аранжировка и вокал huap team»;
+- `license.recording.title` — например «Калинка, аранжировка и вокал автора»;
 - `vocalists` — имя того, кто пел guide, `consent: true`, дата согласия;
 - `changes` — какой фрагмент взят (например «фрагмент 0:05–0:39 из своей аранжировки»).
 - для новой песни (не Калинки) поправь ещё `title`, `artist`, `license.music` (`title`, `author`, `author_died` или `folk: true`) и `attribution` — иначе песня покажется в игре под чужим названием. `title`/`artist` должны совпадать с `--title`/`--artist` из шага 3.1.
@@ -167,17 +160,14 @@ cd .. && make backend
 НЕ в git: `songs-src/`, `data/`.
 
 ```
-cd ~/huap_hack_oct2026
 git add songs/kalinka CREDITS.md "docs/70 Песни/Реестр песен и лицензий.md"
 git commit -m "Song: kalinka"
-git push -u origin senya/songs
 ```
-И напиши Паше «готово».
 
 ---
 
 ## Если хочется другую песню
-Только PD (автор умер больше 70 лет назад, или народная) или под свободной лицензией (CC0, CC BY, CC BY-SA, CC BY-NC) — со своей аранжировкой и своим голосом. Оригиналы и минусовки популярных песен из интернета не берём: их нельзя в публичное репо. Если очень нужна конкретная песня — сначала напиши Паше, это решается отдельно.
+Только PD (автор умер больше 70 лет назад, или народная) или под свободной лицензией (CC0, CC BY, CC BY-SA, CC BY-NC) — со своей аранжировкой и своим голосом. Оригиналы и минусовки популярных песен из интернета не берём: их нельзя в публичное репо.
 
 ## Раскладка папки песни
 `songs/<id>/` = `song.txt reference.json minus.mp3 guide.mp3 meta.yaml check.json` (+ необязательный `cover.jpg`). `<id>` — только строчная латиница, цифры, `_` и `-`, иначе `compile` откажет. `songs/demo` — синтетическая песня для разработки (wav, без `meta.yaml` и `check.json`), раскладку с неё не копировать. mp3 44,1 кГц, `-q:a 2`, ≤1 МБ. Исходники и стемы — вне репо (`songs-src/`). Лицензии — `docs/70 Песни/Реестр песен и лицензий.md`.
