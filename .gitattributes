@@ -1,3 +1,7 @@
 # Собранная веб-игра (dist/web) хранится в git: бинарники не трогаем
 *.wasm binary
 *.pck binary
+
+# Вендорный код и сборка не считаем кодом проекта в статистике языков
+godot/karaoke-jam/addons/** linguist-vendored
+dist/** linguist-generated
