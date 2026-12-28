@@ -100,5 +100,3 @@ claude mcp add godot -s local -e GODOT_PATH=/Applications/Godot.app/Contents/Mac
 ## Связанные
 - [[Контракты]]
 - [[ADR-001 Godot web и JS-мост]]
-- [[ADR-010 Godot MCP]]
-- [[Godot MCP серверы]]
